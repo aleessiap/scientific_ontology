@@ -15,6 +15,9 @@ The relationship classification component, which constitutes the core of the sys
 Our work is corroborated by a use case which illustrates the practical application of our system to extend the CSO ontology in the area of cybersecurity.
 The presented solution is designed to improve the accessibility, organization, and analysis of scientific knowledge, thereby supporting advancements in AI-enabled literature management and research exploration.
 
+
+The models are available at the following link: 10.5281/zenodo.16980137
+
 ## About
 **Sci-OG** (Scientific Ontology Generator) is a modular AI pipeline for the semi-automatic generation of ontologies of research topics from large-scale corpora of scientific literature.
 
