@@ -16,8 +16,6 @@ Our work is corroborated by a use case which illustrates the practical applicati
 The presented solution is designed to improve the accessibility, organization, and analysis of scientific knowledge, thereby supporting advancements in AI-enabled literature management and research exploration.
 
 
-The models are available at the following link: 10.5281/zenodo.16980137
-
 ## About
 **Sci-OG** (Scientific Ontology Generator) is a modular AI pipeline for the semi-automatic generation of ontologies of research topics from large-scale corpora of scientific literature.
 
@@ -43,3 +41,5 @@ The pipeline follows a three-stage architecture:
    - Resolves inconsistencies (e.g. loop detection, symmetry violations).
    - Optionally integrates expert feedback for final refinement.
 
+
+The models are available at the following link: [10.5281/zenodo.16980137](https://doi.org/10.5281/zenodo.16980137)
