@@ -1,19 +1,16 @@
-**A Hybrid AI Methodology for Generating Ontologies of Research Topics from Scientific Paper Corpora**  
+**Sci-OG: An AI Methodology for Generating Ontologies from Computer Science Corpora**  
 by *Alessia Pisu, Livio Pompianu, Francesco Osborne, Diego Reforgiato Recupero, Daniele Riboni, Angelo Salatino*
 
 ## Abstract
-Modern AI systems offer tools for literature search, automated reviews, hypothesis generation, and more. However, managing the increasing volume of academic publications produced each year continues to pose a significant challenge. Large Language Models (LLMs) have revolutionised text processing, but struggle with synthesising and navigating the structure of entire research fields.
-To address this challenge, researchers have proposed developing structured, interlinked, and formal representations of the content of research publications, enabling more effective ingestion by AI systems. Among the various dimensions for describing the content of a research paper, the most fundamental is the research topic. Therefore, taxonomies and ontologies of research topics (e.g., MeSH, UMLS, CSO, NLM) play a central role in providing the primary framework through which intelligent systems can explore and interpret the literature.
-However, these resources have traditionally been manually curated, a process that is time-consuming, prone to obsolescence, and limited in granularity. 
+Research topic ontologies are fundamental tools for organizing and navigating the scientific landscape, but their construction and maintenance rely heavily on expert curation, a process that is time-consuming, costly and difficult to scale. While Large Language Models (LLMs) have revolutionized text processing, they cannot fully replace domain experts, whose judgment remains essential for ensuring conceptual coherence and structural consistency. Rather than replacing expert curation, what is needed is a methodology that can support and accelerate it.
 
-This paper presents **Sci-OG**, a semi-automated methodology for generating research topic ontologies, employing a multi-step approach: 
+To address this, we present **Sci-OG**, a semi-automated three-stage methodology designed to assist experts in constructing and updating research topic ontologies from large scientific corpora. The approach comprises:
 1. Topic Discovery, extracting potential topics from research papers;
-2. Relationship Classification, determining semantic relationships between topic pairs; 
-3. Ontology Construction, refining and organizing topics into a structured ontology. 
+2. Relationship Classification, determining semantic relationships between topic pairs; and
+3. Ontology Construction, refining and organizing topics into a structured ontology.
 
-The relationship classification component, which constitutes the core of the system, integrates an encoder-based language model with features describing topic occurrence in the scientific literature. We evaluate this approach against a range of alternative solutions using a dataset of 21,649 manually annotated semantic triples. Our method achieves the highest F1 score (0.951), surpassing various competing approaches, including a fine-tuned SciBERT model and several LLM baselines, such as the fine-tuned GPT4-mini. 
-Our work is corroborated by a use case which illustrates the practical application of our system to extend the CSO ontology in the area of cybersecurity.
-The presented solution is designed to improve the accessibility, organization, and analysis of scientific knowledge, thereby supporting advancements in AI-enabled literature management and research exploration.
+In a manually evaluated sample, nearly three quarters of the topics it discovers and experts validate are not yet part of the Computer Science Ontology (CSO). We also construct a gold-standard dataset of 21,649 manually validated semantic triples. Our hybrid classifier reaches F1 = 0.960, outperforming fine-tuned SciBERT (0.954) and zero-shot, few-shot and fine-tuned LLM baselines; its advantage is consistent under nested cross-validation, with about a quarter fewer missed and spurious relations.
+A cybersecurity case study demonstrates the practical utility of Sci-OG and its integration into CSO, showing how the methodology focuses expert effort on validation and refinement rather than exhaustive manual construction. We release the benchmark, evaluation data, and trained models.
 
 
 ## About
@@ -40,6 +37,16 @@ The pipeline follows a three-stage architecture:
    - Aggregates classified relations into a structured, hierarchical ontology.
    - Resolves inconsistencies (e.g. loop detection, symmetry violations).
    - Optionally integrates expert feedback for final refinement.
+
+## Repository structure
+```
+├── CSO_21K_benchmark.csv                        # 21,649 topic pairs, listed by split: training (15,154), test (4,329), validation (2,166)
+├── evaluation/
+│   ├── CSO_21K_features.csv                     # corpus features and SciBERT probabilities for each pair of the benchmark
+│   ├── evaluation_experiments_f1.csv            # accuracy and F1 on the test set
+│   └── evaluation_experiments_prec_recall.csv   # precision and recall on the test set
+└── images/
+```
 
 
 The models are available at the following link: [10.5281/zenodo.16980137](https://doi.org/10.5281/zenodo.16980137)
